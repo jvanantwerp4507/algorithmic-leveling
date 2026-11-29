@@ -144,19 +144,28 @@ def log_failure(kind, terms, err):
 
 
 # ----------------------------------------------------------------------------- registration
+def protocol_bytes():
+    """Canonical protocol serialization (LF line endings) — identical on every OS."""
+    return json.dumps(protocol_dict(), indent=2, sort_keys=True).encode("utf-8")
+
+
+def protocol_sha256():
+    return hashlib.sha256(protocol_bytes()).hexdigest()
+
+
 def write_protocol():
-    with open(PROTOCOL_PATH, "w") as f:
-        json.dump(protocol_dict(), f, indent=2, sort_keys=True)
+    with open(PROTOCOL_PATH, "wb") as f:
+        f.write(protocol_bytes())
 
 
 def register():
     write_protocol()
     reg = {
         "registered_utc": utc_now(),
-        "protocol_sha256": sha256(PROTOCOL_PATH),
+        "protocol_sha256": protocol_sha256(),
         "script_sha256": sha256(os.path.abspath(__file__)),
     }
-    with open(REGISTRATION_PATH, "w") as f:
+    with open(REGISTRATION_PATH, "w", newline="\n") as f:
         json.dump(reg, f, indent=2)
     print(json.dumps(reg, indent=2))
     print("\nPost these hashes (OSF registration or a pushed git commit) before running --fetch.")
@@ -170,8 +179,8 @@ def check_registration(allow_unregistered):
         sys.exit("No registration_v3.json. Run --register first (or pass --allow-unregistered).")
     with open(REGISTRATION_PATH) as f:
         reg = json.load(f)
-    write_protocol()
-    ok = (reg["protocol_sha256"] == sha256(PROTOCOL_PATH)
+    # Hash the protocol in memory; never rewrite files during the check.
+    ok = (reg["protocol_sha256"] == protocol_sha256()
           and reg["script_sha256"] == sha256(os.path.abspath(__file__)))
     if not ok and not allow_unregistered:
         sys.exit("Script or protocol changed since registration. Re-register (and disclose) or pass "
@@ -202,9 +211,9 @@ def fetch_pull(tag, registered):
     os.makedirs(pull_dir, exist_ok=True)
     meta_path = os.path.join(pull_dir, "_pull_meta.json")
     if not os.path.exists(meta_path):
-        with open(meta_path, "w") as f:
+        with open(meta_path, "w", newline="\n") as f:
             json.dump({"tag": tag, "started_utc": utc_now(), "registered": registered,
-                       "protocol_sha256": sha256(PROTOCOL_PATH)}, f, indent=2)
+                       "protocol_sha256": protocol_sha256()}, f, indent=2)
     py = TrendReq(hl="en-US", tz=360)
 
     jobs = [(v, s) for v, s, *_ in PAIRS] + [(b, None) for b in BENCHMARKS]
@@ -488,7 +497,7 @@ def analyze(covariates=None, cov_col=None):
     lines += regional_analysis(covariates, cov_col)
 
     report = "\n".join(lines)
-    with open(os.path.join(OUT_DIR, "report.md"), "w") as f:
+    with open(os.path.join(OUT_DIR, "report.md"), "w", newline="\n", encoding="utf-8") as f:
         f.write(report)
     print(report)
     if not res.empty:

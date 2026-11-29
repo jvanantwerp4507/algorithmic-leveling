@@ -57,3 +57,9 @@ registration or archive the tagged release on Zenodo.
 Google Trends is a sampled, rescaled index, and search queries are a transactional register,
 not interpersonal writing. Trends cannot separate typed, swiped and spoken queries.
 See `docs/review_notes.md`.
+
+## Protocol amendments
+
+| # | Date (UTC) | Before any v3 data? | Change |
+|---|---|---|---|
+| 1 | 2026-11-29 | Yes | The registration check rewrote `protocol_v3.json` with OS-native line endings, so it always failed on Windows. It now hashes the protocol in memory. Protocol content and hash unchanged (`a4777a42…`); only the script hash changed. Tag: `v3-registration-amend1`. |
