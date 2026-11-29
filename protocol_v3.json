@@ -1,0 +1,195 @@
+{
+  "benchmarks": [
+    "as well",
+    "in order to",
+    "such as",
+    "a bit",
+    "at least"
+  ],
+  "hac_lags": 12,
+  "hac_lags_sensitivity": 24,
+  "max_zero_pct": 5.0,
+  "min_volume_floor": 10.0,
+  "n_permutations": 20000,
+  "pairs": [
+    [
+      "alright",
+      "all right",
+      "Target",
+      "Fused",
+      "confirmatory"
+    ],
+    [
+      "alot",
+      "a lot",
+      "Target",
+      "Fused",
+      "confirmatory"
+    ],
+    [
+      "gonna",
+      "going to",
+      "Target",
+      "Eye-dialect",
+      "confirmatory"
+    ],
+    [
+      "wanna",
+      "want to",
+      "Target",
+      "Eye-dialect",
+      "confirmatory"
+    ],
+    [
+      "thru",
+      "through",
+      "Target",
+      "Clipped",
+      "confirmatory"
+    ],
+    [
+      "tho",
+      "though",
+      "Target",
+      "Clipped",
+      "confirmatory"
+    ],
+    [
+      "kinda",
+      "kind of",
+      "Target",
+      "Eye-dialect",
+      "exploratory"
+    ],
+    [
+      "gotta",
+      "got to",
+      "Target",
+      "Eye-dialect",
+      "exploratory"
+    ],
+    [
+      "cuz",
+      "because",
+      "Target",
+      "Clipped",
+      "exploratory"
+    ],
+    [
+      "everyday",
+      "every day",
+      "Target",
+      "Fused (POS)",
+      "exploratory"
+    ],
+    [
+      "awhile",
+      "a while",
+      "Target",
+      "Fused (POS)",
+      "exploratory"
+    ],
+    [
+      "anymore",
+      "any more",
+      "Target",
+      "Fused (POS)",
+      "exploratory"
+    ],
+    [
+      "grey",
+      "gray",
+      "Control",
+      "Orthographic",
+      "confirmatory"
+    ],
+    [
+      "theatre",
+      "theater",
+      "Control",
+      "Orthographic",
+      "confirmatory"
+    ],
+    [
+      "adviser",
+      "advisor",
+      "Control",
+      "Orthographic",
+      "confirmatory"
+    ],
+    [
+      "judgement",
+      "judgment",
+      "Control",
+      "Orthographic",
+      "confirmatory"
+    ],
+    [
+      "towards",
+      "toward",
+      "Control",
+      "Orthographic",
+      "confirmatory"
+    ],
+    [
+      "cancelled",
+      "canceled",
+      "Control",
+      "Orthographic",
+      "confirmatory"
+    ],
+    [
+      "donut",
+      "doughnut",
+      "Control",
+      "Orthographic",
+      "exploratory"
+    ],
+    [
+      "yall",
+      "you guys",
+      "Vernacular",
+      "Regional pronoun",
+      "confirmatory"
+    ]
+  ],
+  "pretrend_window": [
+    "2004-01",
+    "2013-12"
+  ],
+  "primary_hypothesis": "Confirmatory US Targets have more negative post-2019 logit slopes than confirmatory US Controls (pair-level permutation test, two-sided, alpha=.05).",
+  "primary_start": "2019-01",
+  "quote_multiword": true,
+  "region_pairs": [
+    [
+      "yall",
+      "you guys"
+    ],
+    [
+      "alright",
+      "all right"
+    ],
+    [
+      "alot",
+      "a lot"
+    ],
+    [
+      "grey",
+      "gray"
+    ]
+  ],
+  "region_windows": [
+    [
+      "2010-01-01",
+      "2013-12-31"
+    ],
+    [
+      "2023-01-01",
+      "2026-10-31"
+    ]
+  ],
+  "secondary_start": "2016-02",
+  "seed": 20261129,
+  "tost_margin_logit_yr": 0.05,
+  "version": "v3"
+}
