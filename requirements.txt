@@ -1,0 +1,8 @@
+# Versions used for the reanalysis and v3 smoke test (Nov 2026)
+pandas==3.0.5
+numpy==2.5.3
+scipy==1.18.1
+statsmodels==0.15.0
+matplotlib==3.11.2
+pytrends==4.9.2
+pymannkendall==1.4.3   # v1/v2 archive and v1 reanalysis only

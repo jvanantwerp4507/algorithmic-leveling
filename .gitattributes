@@ -1,0 +1,4 @@
+# Keep LF everywhere so registered SHA-256 hashes match on Windows checkouts
+* text=auto eol=lf
+*.png binary
+*.zip binary
